@@ -1,0 +1,96 @@
+.code-band-control .band-choice { margin: 11px 0 0; padding: 0; min-width: 0; border: 0; }
+.band-choice legend, .band-tint-heading label { padding: 0; font: 600 .86rem/1.35 var(--font-ui); }
+.band-lines, .band-treatments { display: grid; margin-top: 5px; }
+.band-lines { grid-template-columns: repeat(5, 1fr); border: 1px solid #8b938a; border-radius: 2px; }
+.band-treatments { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.band-choice label { position: relative; min-width: 0; cursor: pointer; }
+.band-choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.band-choice label > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  color: #35443b;
+  background: #f3f0e5;
+}
+.band-lines label > span { font: 500 .84rem/1 var(--mono); }
+.band-lines label + label { border-inline-start: 1px solid #aeb2a5; }
+.band-treatments label > span {
+  flex-direction: column;
+  gap: 5px;
+  padding: 7px 2px 6px;
+  border: 1px solid #939c92;
+  border-radius: 2px 2px 5px 2px;
+  font: 600 .82rem/1.1 var(--font-ui);
+}
+.band-choice label:hover > span { background: #e0e8d9; }
+.band-choice input:checked + span { background: #2c4038; color: #e2f5df; border-color: #2c4038; }
+.band-choice input:focus-visible + span { outline: 2px solid #306f56; outline-offset: 2px; position: relative; z-index: 1; }
+.band-mark {
+  position: relative;
+  width: 27px;
+  height: 13px;
+  display: block;
+  color: #426957;
+  overflow: hidden;
+}
+.band-choice input:checked + span .band-mark { color: #b0dec0; }
+.band-mark::before { content: ""; display: block; width: 100%; height: 100%; box-sizing: border-box; }
+.band-mark-block::before { border-left: 2px solid currentColor; background: color-mix(in srgb, currentColor 36%, transparent); }
+.band-mark-trail::before {
+  background: linear-gradient(to bottom, currentColor 0 24%, transparent 24% 39%,
+    color-mix(in srgb, currentColor 51%, transparent) 39% 62%, transparent 62% 77%,
+    color-mix(in srgb, currentColor 25%, transparent) 77% 100%);
+}
+.band-mark-outline::before { border: 1px solid currentColor; }
+.band-mark-outline i { position: absolute; top: 4px; left: 0; width: 2px; height: 5px; background: currentColor; }
+.band-hint { margin: 6px 0 0; color: #414b47; font: 400 .82rem/1.4 var(--font-ui); }
+.band-tuning { margin-top: 9px; border-block: 1px solid #acb2a6; }
+.band-tuning summary, .band-reset { display: flex; align-items: center; gap: 6px; }
+.band-tuning summary { padding-block: 8px; font: 600 .85rem/1.35 var(--font-ui); }
+.band-tuning summary svg:last-child { margin-inline-start: auto; }
+.band-tuning[open] summary svg:last-child { transform: rotate(180deg); }
+.band-tint { margin: 4px 0 12px; }
+.band-tint-heading, .band-tint-options { display: flex; align-items: center; }
+.band-tint-heading { justify-content: space-between; margin-bottom: 5px; }
+.band-tint-heading span { color: #465348; font: .75rem var(--mono); }
+.band-tint-options { gap: 3px; flex-wrap: wrap; }
+.band-tint-options button, .band-custom-tint {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 31px;
+  min-width: 31px;
+  padding: 4px;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.band-tint-options button span {
+  display: block; width: 21px; height: 16px; background: var(--sample); border: 1px solid #374c4170;
+}
+.band-tint-options button[aria-pressed="true"] { border-color: #304c3e; background: #e2e9df; }
+.band-tint-options button:hover, .band-custom-tint:hover { background: #dae2d4; }
+.band-custom-tint { gap: 5px; padding-inline: 6px; border-color: #909b8e; font: 600 .8rem var(--font-ui); }
+.band-custom-tint i { width: 11px; height: 11px; border: 1px solid #34413970; border-radius: 50%; }
+.band-custom-tint[data-custom] { background: #e2e9df; border-color: #304c3e; }
+.band-custom-tint input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.band-custom-tint:focus-within { outline: 2px solid #306f56; outline-offset: 2px; }
+.band-tuning .range-control { margin-block: 4px; }
+.band-tuning .range-line { margin-bottom: 0; }
+.band-tuning .band-reset { margin: 0 0 6px; }
+.band-reset:disabled { opacity: .62; }
+@media (forced-colors: active) {
+  .band-choice input:checked + span { outline: 2px solid Highlight; outline-offset: -3px; }
+  .band-choice input:focus-visible + span { outline: 2px dashed Highlight; outline-offset: 1px; }
+  .band-tint-options button span { forced-color-adjust: none; }
+}

@@ -1,0 +1,11 @@
+Teleprint Studio
+Project release v1.0.0 | 2026-12-03
+
+Publish the website
+For a manual deployment, serve the contents of dist/ at the root of an HTTPS static host. It contains the production index.html, compiled application and public assets. For a source-based deployment, the included netlify.toml sets npm run build as the build command and dist as the publish directory.
+
+Restore the editable project
+Extract this archive into an empty folder. Install Node.js 22.12 or later. From the folder containing package.json, run npm ci and then npm run build. Use npm start for the local production studio, or npm run dev for development. Run npm test to execute the project tests.
+
+Package contents
+The source, original production assets and licenses, application server, tests, dependency lockfile, production build and deployment settings are included. SHA256SUMS.txt lists the SHA-256 of each release file, including this guide. Personal variations and imported media live in the user's browser and can be moved from the studio's variation backup controls.

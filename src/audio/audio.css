@@ -1,0 +1,108 @@
+.audio-panel {
+  --audio-rule: #969c95;
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+  color: #212730;
+  font: .9rem/1.42 var(--font-ui, sans-serif);
+}
+.inspector-body .audio-panel h2 {
+  margin: 0;
+  color: #1b2029;
+  font: 900 clamp(1.22rem, 1.7vw, 1.75rem)/1.1 var(--font-display, sans-serif);
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+}
+.audio-panel :is(input, button, summary, select):focus-visible { outline: 2px solid #2b6652; outline-offset: 2px; }
+.au-import, .au-pair, .au-monitor, .au-meta, .au-marker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+}
+.au-import > button, .au-monitor > button:not(.au-link) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 35px;
+  padding: 6px 9px;
+  color: #20262d;
+  border: 1px solid #747d78;
+  background: #f3efdf;
+  border-radius: 2px 2px 6px 2px;
+  font: 600 .86rem/1.2 var(--font-ui, sans-serif);
+}
+.au-import > button { flex: 1; }
+.au-import > button:first-child { background: #252d39; color: #f3eedf; border-color: #252d39; }
+.au-import > button:hover, .au-monitor > button:not(.au-link):not(:disabled):hover { background: #c6eddb; border-color: #40745f; color: #182c24; }
+.au-monitor > button[aria-pressed="true"]:not(:disabled) { background: #c6eddb; border-color: #3b7059; }
+.audio-panel button:disabled { background: #deddd2; color: #767b77; border-color: #a9afa8; opacity: 1; }
+.au-track, .au-select, .au-number { display: grid; gap: 5px; min-width: 0; }
+.au-track label, .au-select, .au-number > span { font-weight: 600; color: #374149; }
+.au-track select, .au-select select, .au-number input {
+  width: 100%;
+  min-height: 34px;
+  min-width: 0;
+  padding: 7px 9px;
+  border-radius: 2px;
+  border: 1px solid #727b75;
+  color: #1b232b;
+  background-color: #f8f5e9;
+  font: .9rem/1.3 var(--font-ui, sans-serif);
+  color-scheme: light;
+}
+.au-track select, .au-select select { padding-right: 25px; }
+.au-pair > * { flex: 1; min-width: 0; }
+.au-number input, .au-meta, .au-marker, .au-slider output { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.au-meta { font-size: .77rem; color: #49534f; }
+.au-help, .au-status, .au-error { font-size: .875rem; line-height: 1.45; overflow-wrap: anywhere; }
+.au-help { color: #4c5456; }
+.au-status, .au-error { padding: 8px 10px; border-left: 3px solid #27674f; color: #214534; background: #d3ead8; }
+.au-error { color: #712a23; border-color: #9f4435; background: #f2d6c8; }
+.au-check { display: flex; gap: 8px; align-items: center; line-height: 1.3; }
+.au-check input, .au-slider input { accent-color: #2f6655; margin: 0; }
+.au-check input { width: 16px; height: 16px; flex: none; }
+.au-link {
+  padding: 5px 0;
+  border: none;
+  color: #234e43;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  justify-self: start;
+  font-weight: 600;
+  font-size: .8125rem;
+}
+.au-link:hover { color: #783e26; }
+.au-detail { border-top: 1px solid var(--audio-rule); }
+.au-detail summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  gap: 8px;
+  padding-top: 12px;
+  font: 700 .9rem/1.2 var(--font-ui, sans-serif);
+}
+.au-detail summary::-webkit-details-marker { display: none; }
+.au-detail summary::after { content: "+"; font: 1.1rem/.95 var(--mono); }
+.au-detail[open] summary::after { content: "−"; }
+.au-detail-body { display: grid; gap: 13px; padding-top: 13px; }
+.au-slider { display: grid; gap: 7px; }
+.au-slider > span { display: flex; align-items: center; justify-content: space-between; }
+.au-slider input { width: 100%; }
+.au-slider output { font-size: .79rem; }
+.au-marker { border-bottom: 1px solid var(--audio-rule); }
+.audio-source { display: grid; gap: 11px; min-width: 0; }
+.audio-source .au-import { margin-block: 3px; }
+.audio-source .au-track { border-left: 3px solid #6e897b; background: #e1e1d3; padding: 10px 12px; }
+.audio-source .au-check { min-height: 30px; }
+.audio-panel { gap: 0; }
+.audio-panel .audio-source { margin-bottom: 14px; }
+.au-detail summary { padding-block: 0; min-height: 44px; cursor: pointer; }
+.au-detail-body { padding: 1px 0 15px; }
+.au-timing { display: grid; gap: 12px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.au-timing:disabled { opacity: .65; }
+@media (max-width: 760px) {
+  .audio-panel .au-import button, .audio-panel .au-monitor button { min-height: 40px; }
+}

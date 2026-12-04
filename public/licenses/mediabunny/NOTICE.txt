@@ -1,0 +1,11 @@
+Teleprint Studio's browser MP4 exporter uses Mediabunny and @mediabunny/aac-encoder 1.66.5.
+
+Mediabunny and its encoder wrapper are distributed under the Mozilla Public License 2.0.
+Unmodified source for both packages is available from the published release:
+https://github.com/Vanilagy/mediabunny/tree/v1.66.5
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz
+https://registry.npmjs.org/@mediabunny/aac-encoder/-/aac-encoder-1.66.5.tgz
+See MPL-2.0.txt.
+
+The optional AAC encoder includes an unmodified LGPL build of FFmpeg.
+See FFmpeg-LGPL-2.1.txt, FFmpeg-License.md and AAC-build-and-source.md in this directory.
